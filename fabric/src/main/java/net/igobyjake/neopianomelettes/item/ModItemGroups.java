@@ -5,14 +5,14 @@ import net.igobyjake.neopianomelettes.neopianomelettes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 public class ModItemGroups {
     // Only the full omelettes are listed; the nibbled/partial stages appear when you eat them.
     public static final CreativeModeTab NEOPIAN_OMELETTES_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(neopianomelettes.MOD_ID, "neopian_omelettes_tab"),
+            new ResourceLocation(neopianomelettes.MOD_ID, "neopian_omelettes_tab"),
             FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.MEAT_FEAST_OMELETTE))
                     .title(Component.translatable("itemgroup.neopianomelettes.neopian_omelettes_tab"))
                     .displayItems((parameters, output) -> {
