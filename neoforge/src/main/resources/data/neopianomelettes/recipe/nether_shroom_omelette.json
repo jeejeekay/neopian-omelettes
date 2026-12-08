@@ -3,13 +3,13 @@
   "category": "misc",
   "group": "neopianomelettes:plain_omelette",
   "ingredients": [
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:eggs",
+    "minecraft:egg",
+    "minecraft:egg",
+    "minecraft:egg",
     "#neopianomelettes:nethershrooms"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:nether_shroom_omelette"
+    "id": "neopianomelettes:nether_shroom_omelette",
+    "count": 1
   }
 }

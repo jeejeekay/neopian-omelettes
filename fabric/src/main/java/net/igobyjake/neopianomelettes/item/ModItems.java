@@ -1,21 +1,20 @@
 package net.igobyjake.neopianomelettes.item;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
 import net.igobyjake.neopianomelettes.neopianomelettes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.Consumable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Function;
-
 public class ModItems {
-    // Every registered item (all three stages of every omelette). Used by the model datagen.
+    // Every registered item (all three stages of every omelette).
     public static final List<Item> ALL = new ArrayList<>();
 
     // Each omelette() call registers three items:
@@ -57,7 +56,7 @@ public class ModItems {
     }
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
-        Identifier id = Identifier.fromNamespaceAndPath(neopianomelettes.MOD_ID, name);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(neopianomelettes.MOD_ID, name);
         Item item = Registry.register(BuiltInRegistries.ITEM, id,
                 function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
         ALL.add(item);
