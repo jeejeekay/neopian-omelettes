@@ -9,7 +9,7 @@
     "#minecraft:fishes"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:fishy_omelette"
+    "id": "neopianomelettes:fishy_omelette",
+    "count": 1
   }
 }

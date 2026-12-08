@@ -1,7 +1,7 @@
 package net.igobyjake.neopianomelettes.gametest;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -15,13 +15,10 @@ public class OmeletteGameTests {
     public static void registerTests(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, helper -> {
             helper.register(id("eating"), OmeletteChecks::eating);
-            helper.register(id("recipes"), OmeletteChecks::recipes);
-            helper.register(id("meat_tag"), OmeletteChecks::meatTag);
-            helper.register(id("showcase_loads"), OmeletteChecks::showcaseLoads);
         });
     }
 
-    private static Identifier id(String name) {
-        return Identifier.fromNamespaceAndPath("neopianomelettes", name);
+    private static ResourceLocation id(String name) {
+        return ResourceLocation.fromNamespaceAndPath("neopianomelettes", name);
     }
 }

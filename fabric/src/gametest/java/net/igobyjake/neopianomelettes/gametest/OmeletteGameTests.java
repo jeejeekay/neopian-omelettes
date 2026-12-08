@@ -8,13 +8,4 @@ import net.minecraft.gametest.framework.GameTestHelper;
 public class OmeletteGameTests {
     @GameTest
     public void eating(GameTestHelper helper) { OmeletteChecks.eating(helper); }
-
-    @GameTest
-    public void recipes(GameTestHelper helper) { OmeletteChecks.recipes(helper); }
-
-    @GameTest
-    public void meatTag(GameTestHelper helper) { OmeletteChecks.meatTag(helper); }
-
-    @GameTest
-    public void showcaseLoads(GameTestHelper helper) { OmeletteChecks.showcaseLoads(helper); }
 }

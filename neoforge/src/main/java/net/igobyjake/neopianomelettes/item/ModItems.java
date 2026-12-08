@@ -13,7 +13,6 @@ public class ModItems {
 
     // Each omelette() call registers three items:
     //   <name>_omelette  ->  eat  ->  <name>_omelette_2 ("Nibbled")  ->  eat  ->  <name>_omelette_3 ("Partial")  ->  eat  ->  gone
-    // (Before 1.3.0 each stage had its own class in "foodstuffs"; usingConvertsTo does the same job now.)
     public static final DeferredItem<Item> PLAIN_OMELETTE = omelette("plain", ModFoodProperties.PLAIN_OMELETTE, null);
 
     public static final DeferredItem<Item> BACON_OMELETTE = omelette("bacon", ModFoodProperties.ONE_MEAT_OMELETTE, ModFoodProperties.ONE_MEAT_OMELETTE_EFFECT);

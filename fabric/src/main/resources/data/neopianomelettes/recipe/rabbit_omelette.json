@@ -11,7 +11,7 @@
     "minecraft:carrot"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:rabbit_omelette"
+    "id": "neopianomelettes:rabbit_omelette",
+    "count": 1
   }
 }
