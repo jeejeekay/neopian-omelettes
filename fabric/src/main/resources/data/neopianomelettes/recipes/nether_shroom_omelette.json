@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "neopianomelettes:plain_omelette",
+  "ingredients": [
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "tag": "neopianomelettes:nethershrooms"
+    }
+  ],
+  "result": {
+    "item": "neopianomelettes:nether_shroom_omelette",
+    "count": 1
+  }
+}
