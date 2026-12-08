@@ -11,7 +11,7 @@
     "minecraft:mutton"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:meat_feast_omelette"
+    "id": "neopianomelettes:meat_feast_omelette",
+    "count": 1
   }
 }

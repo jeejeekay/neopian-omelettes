@@ -11,7 +11,7 @@
     "minecraft:glow_berries"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:glow_omelette"
+    "id": "neopianomelettes:glow_omelette",
+    "count": 1
   }
 }

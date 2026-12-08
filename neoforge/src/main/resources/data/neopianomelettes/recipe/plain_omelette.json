@@ -8,7 +8,7 @@
     "#minecraft:eggs"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:plain_omelette"
+    "id": "neopianomelettes:plain_omelette",
+    "count": 1
   }
 }

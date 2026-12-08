@@ -11,7 +11,7 @@
     "minecraft:dried_kelp"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:kelp_omelette"
+    "id": "neopianomelettes:kelp_omelette",
+    "count": 1
   }
 }

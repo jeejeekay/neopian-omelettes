@@ -11,7 +11,7 @@
     "minecraft:beetroot"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:beet_omelette"
+    "id": "neopianomelettes:beet_omelette",
+    "count": 1
   }
 }
