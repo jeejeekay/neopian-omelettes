@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "neopianomelettes:item/kelp_omelette_3"
-  }
-}
