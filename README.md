@@ -14,26 +14,41 @@ Each loader is its own separate Gradle project — open each folder on its own i
 
 ## Branches = Minecraft versions
 
-| Branch       | Minecraft | NeoForge   | Fabric API | Java | Status |
-|--------------|-----------|------------|------------|------|--------|
-| `mc/1.21.11` | 1.21.11   | 21.11.48   | 0.141.6    | 21   | builds + tests pass on GitHub (2026-11-09) |
-| `mc/26.1`    | 26.1.2    | 26.1.2.125 | 0.155.3    | 25   | builds + tests pass on GitHub (2026-11-09) |
-| `mc/26.2`    | 26.2      | 26.2.0.66  | 0.161.0    | 25   | builds + tests pass on GitHub (2026-11-09) |
-| `mc/26.3`    | 26.3      | 26.3.0.100 | 0.165.2    | 25   | builds + tests pass on GitHub (2026-11-09) |
+| Branch | Minecraft (Fabric jar) | NeoForge / Forge | Fabric API | Java |
+|---|---|---|---|---|
+| `mc/1.19.2` | 1.19-1.19.2 | Forge 43.5.2 | 0.77.0 | 17 |
+| `mc/1.19.4` | 1.19.4 | Forge 45.4.5 | 0.87.2 | 17 |
+| `mc/1.20.1` | 1.20-1.20.1 | Forge 47.4.29 | 0.92.12 | 17 |
+| `mc/1.20.4` | 1.20.3-1.20.4 | NeoForge 20.4.253 | 0.97.3 | 17 |
+| `mc/1.20.6` | 1.20.5-1.20.6 | NeoForge 20.6.144 | 0.100.8 | 21 |
+| `mc/1.21.1` | 1.21-1.21.1 | NeoForge 21.1.268 | 0.116.18 | 21 |
+| `mc/1.21.3` | 1.21.2-1.21.3 | NeoForge 21.3.100 | 0.114.1 | 21 |
+| `mc/1.21.4` | 1.21.4 | NeoForge 21.4.161 | 0.119.4 | 21 |
+| `mc/1.21.5` | 1.21.5 | NeoForge 21.5.101 | 0.128.2 | 21 |
+| `mc/1.21.8` | 1.21.6-1.21.8 | NeoForge 21.8.57 | 0.136.1 | 21 |
+| `mc/1.21.10` | 1.21.9-1.21.10 | NeoForge 21.10.64 | 0.138.4 | 21 |
+| `mc/1.21.11` | 1.21.11 | NeoForge 21.11.48 | 0.141.6 | 21 |
+| `mc/26.1` | 26.1.2 | NeoForge 26.1.2.125 | 0.155.3 | 25 |
+| `mc/26.2` | 26.2 | NeoForge 26.2.0.66 | 0.161.0 | 25 |
+| `mc/26.3` | 26.3 | NeoForge 26.3.0.100 | 0.165.2 | 25 |
 
-Build settings (Gradle, Loom, ModDevGradle, versions) are copied from Rose Gold Equipment's branches,
-which build and pass their tests on GitHub Actions. Each branch was made from the one above it.
+1.19.2-1.20.1 use Forge (NeoForge started at 1.20.2); every other version uses NeoForge. The NeoForge/Forge jar
+runs on its own Minecraft version (1.19.2's Forge jar also on 1.19-1.19.1, 1.20.1's on 1.20); the Fabric jar covers the range shown.
+Jar names say the loader and Minecraft versions, e.g. `neopianomelettes-fabric-mc1.20-1.20.1-1.3.0.jar`.
+
+Build settings (Gradle, Loom, ModDevGradle, loader versions) are the same as Rose Gold Equipment's branch for that
+version, which builds and passes its tests on GitHub Actions. Every branch builds and runs the eating GameTest on GitHub.
 
 To work on a version: `git switch mc/<version>` (IntelliJ: bottom-right branch menu).
 
 ## How the omelettes work
-`ModItems.omelette("bacon", food, effect)` registers three items: `bacon_omelette` →
-`bacon_omelette_2` (Nibbled) → `bacon_omelette_3` (Partial). Eating one leaves the next
-(`usingConvertsTo`); the last bite is used up. Food values/effects: `item/ModFoodProperties.java`,
-which is the same file on both loaders.
+`ModItems.omelette("bacon", ...)` registers three items: `bacon_omelette` →
+`bacon_omelette_2` (Nibbled) → `bacon_omelette_3` (Partial). Eating one leaves the next; the last bite is used up.
+From 1.21 that's `usingConvertsTo`; before 1.21 the `LeftoverFoodItem` class does it.
+Food values/effects: `item/ModFoodProperties.java`, the same file on both loaders of a branch.
 
-To add a new omelette: one `omelette(...)` line in `ModItems` (both loaders), food + effect in
-`ModFoodProperties` (both), 3 textures, 3 lang lines, a recipe, then run datagen.
+To add a new omelette: one `omelette(...)` line in `ModItems` (both loaders), its food in `ModFoodProperties` (both),
+3 textures, 3 lang lines and a recipe - on every branch.
 
 ## Building the jars
 
