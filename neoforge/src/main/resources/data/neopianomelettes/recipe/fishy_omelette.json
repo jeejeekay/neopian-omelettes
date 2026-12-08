@@ -3,13 +3,21 @@
   "category": "misc",
   "group": "neopianomelettes:plain_omelette",
   "ingredients": [
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:fishes"
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "tag": "minecraft:fishes"
+    }
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:fishy_omelette"
+    "id": "neopianomelettes:fishy_omelette",
+    "count": 1
   }
 }

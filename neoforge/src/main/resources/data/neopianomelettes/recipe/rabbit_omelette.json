@@ -3,15 +3,27 @@
   "category": "misc",
   "group": "neopianomelettes:plain_omelette",
   "ingredients": [
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "minecraft:rabbit",
-    "minecraft:carrot",
-    "minecraft:carrot"
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:rabbit"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    }
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:rabbit_omelette"
+    "id": "neopianomelettes:rabbit_omelette",
+    "count": 1
   }
 }

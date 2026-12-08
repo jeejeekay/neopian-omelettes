@@ -3,14 +3,24 @@
   "category": "misc",
   "group": "neopianomelettes:plain_omelette",
   "ingredients": [
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "minecraft:mutton",
-    "minecraft:beef"
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:mutton"
+    },
+    {
+      "item": "minecraft:beef"
+    }
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:steak_sausage_omelette"
+    "id": "neopianomelettes:steak_sausage_omelette",
+    "count": 1
   }
 }

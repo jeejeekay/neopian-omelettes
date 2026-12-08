@@ -3,15 +3,27 @@
   "category": "misc",
   "group": "neopianomelettes:plain_omelette",
   "ingredients": [
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "minecraft:glow_berries",
-    "minecraft:glow_berries",
-    "minecraft:glow_berries"
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    }
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:glow_omelette"
+    "id": "neopianomelettes:glow_omelette",
+    "count": 1
   }
 }

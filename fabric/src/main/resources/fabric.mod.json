@@ -17,14 +17,11 @@
 	"entrypoints": {
 		"main": [
 			"net.igobyjake.neopianomelettes.neopianomelettes"
-		],
-		"fabric-datagen": [
-			"net.igobyjake.neopianomelettes.neopianomelettesdatagenerator"
 		]
 	},
 	"depends": {
 		"fabricloader": ">=0.17.0",
-		"minecraft": "~1.21.11",
+		"minecraft": ">=1.21 <1.21.2",
 		"java": ">=21",
 		"fabric-api": "*"
 	}

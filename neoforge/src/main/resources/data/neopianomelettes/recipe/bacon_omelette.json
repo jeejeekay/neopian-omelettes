@@ -3,13 +3,21 @@
   "category": "misc",
   "group": "neopianomelettes:plain_omelette",
   "ingredients": [
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "minecraft:porkchop"
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:porkchop"
+    }
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:bacon_omelette"
+    "id": "neopianomelettes:bacon_omelette",
+    "count": 1
   }
 }
