@@ -3,15 +3,15 @@
   "category": "misc",
   "group": "neopianomelettes:plain_omelette",
   "ingredients": [
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:eggs",
+    "minecraft:egg",
+    "minecraft:egg",
+    "minecraft:egg",
     "minecraft:dried_kelp",
     "minecraft:dried_kelp",
     "minecraft:dried_kelp"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:kelp_omelette"
+    "id": "neopianomelettes:kelp_omelette",
+    "count": 1
   }
 }

@@ -3,12 +3,12 @@
   "category": "misc",
   "group": "neopianomelettes:plain_omelette",
   "ingredients": [
-    "#minecraft:eggs",
-    "#minecraft:eggs",
-    "#minecraft:eggs"
+    "minecraft:egg",
+    "minecraft:egg",
+    "minecraft:egg"
   ],
   "result": {
-    "count": 1,
-    "id": "neopianomelettes:plain_omelette"
+    "id": "neopianomelettes:plain_omelette",
+    "count": 1
   }
 }
