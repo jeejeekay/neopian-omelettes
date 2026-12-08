@@ -35,19 +35,15 @@ which is the same file on both loaders.
 To add a new omelette: one `omelette(...)` line in `ModItems` (both loaders), food + effect in
 `ModFoodProperties` (both), 3 textures, 3 lang lines, a recipe, then run datagen.
 
-## Building the jars yourself
+## Building the jars
 
-| | Windows | macOS / Linux |
-|---|---|---|
-| 1. One-time setup (installs JDK 25 + Git) | double-click `install.bat` | `./install.sh` |
-| 2. Build every version, both loaders | double-click `compile.bat` | `./compile.sh` |
+Each Minecraft version is its own branch (`mc/<version>`). To build every version at once, use
+`update-and-build-all.ps1`, which is kept outside this repo, next to one folder per version
+(the same setup as Rose Gold Equipment). It downloads each branch into its folder, builds NeoForge and Fabric,
+and puts the jars in `jars\`.
 
-The jars land in `dist/`, named like `neopianomelettes-fabric-26.3-1.3.0.jar`; build logs are in `dist/logs/`.
-Options (both scripts): a version to build only that one (`compile.bat 26.3`), `--here` to build just the
-folder you have open *including uncommitted changes*, `--test` to also run the GameTests.
-
-Each version is built from its branch in a separate `.build/` folder, so the branch you have open is never switched.
-Only committed code is built (except with `--here`). JDK 25 builds every version; Gradle fetches the rest itself.
+To build one version by hand: `cd neoforge` (or `fabric`), then `gradlew build`; the jar is in `build/libs/`.
+JDK 25 builds every version (NeoForge 1.21.11 uses Java 21, which Gradle downloads by itself).
 
 ## Testing
 Every push is built and tested automatically: GitHub → **Actions** tab. See `docs/TESTING.md`.
