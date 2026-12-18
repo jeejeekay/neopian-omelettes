@@ -19,7 +19,7 @@ jobs:
           - loader: neoforge
             java: "21"
           - loader: fabric
-            java: "25"
+            java: "21"
     defaults:
       run:
         working-directory: ${{ matrix.loader }}
