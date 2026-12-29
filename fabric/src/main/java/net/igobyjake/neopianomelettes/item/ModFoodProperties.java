@@ -64,6 +64,24 @@ public class ModFoodProperties {
         return food(6, 0.4F)
                 .effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0), 1.0F);
     }
+    // Made with other mods' food. The blessed one's Blessing of Amethyst is in BlessedOmeletteItem.
+    public static FoodProperties.Builder cheese() {
+        return food(6, 0.6F)
+                .effect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1200, 0), 1.0F)
+                .effect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 0), 1.0F);
+    }
+    public static FoodProperties.Builder moonCheese() {
+        return food(6, 0.6F)
+                .effect(new MobEffectInstance(MobEffects.JUMP, 600, 0), 1.0F);
+    }
+    public static FoodProperties.Builder amethystCrab() {
+        return food(7, 0.6F)
+                .effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F);
+    }
+    public static FoodProperties.Builder blessedAmethystCrab() {
+        return food(7, 0.8F)
+                .effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F);
+    }
 
     private static FoodProperties.Builder food(int nutrition, float saturation) {
         return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible();
