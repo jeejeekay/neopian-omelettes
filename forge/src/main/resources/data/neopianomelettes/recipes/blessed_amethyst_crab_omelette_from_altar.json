@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "neopianomelettes:amethyst_crab_omelette"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "neopianomelettes:blessed_amethyst_crab_omelette"
+    }
+  ],
+  "type": "cataclysm:amethyst_bless",
+  "ingredients": {
+    "item": "neopianomelettes:amethyst_crab_omelette"
+  },
+  "result": {
+    "item": "neopianomelettes:blessed_amethyst_crab_omelette"
+  },
+  "time": 120
+}
