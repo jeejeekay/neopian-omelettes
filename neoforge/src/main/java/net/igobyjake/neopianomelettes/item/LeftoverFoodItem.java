@@ -12,6 +12,7 @@ import java.util.function.Supplier;
 public class LeftoverFoodItem extends Item {
     private final Supplier<? extends Item> leftover;
 
+    /** leftover: the next stage, or null for the last bite */
     public LeftoverFoodItem(Properties properties, Supplier<? extends Item> leftover) {
         super(properties);
         this.leftover = leftover;
@@ -20,6 +21,7 @@ public class LeftoverFoodItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         ItemStack rest = super.finishUsingItem(stack, level, entity);
+        if (leftover == null) return rest;
         if (entity instanceof Player player && player.getAbilities().instabuild) return rest;
         ItemStack left = new ItemStack(leftover.get());
         if (rest.isEmpty()) return left;
