@@ -1,6 +1,7 @@
 package net.igobyjake.neopianomelettes.gametest;
 
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -45,7 +46,14 @@ public final class OmeletteChecks {
             new Omelette("glow", 7, List.of(fx(MobEffects.GLOWING, 0), fx(MobEffects.NIGHT_VISION, 0))),
             new Omelette("kelp", 6, List.of(fx(MobEffects.WATER_BREATHING, 0))),
             new Omelette("sweet", 5, List.of(fx(MobEffects.DAMAGE_RESISTANCE, 0))),
-            new Omelette("nether_shroom", 6, List.of(fx(MobEffects.FIRE_RESISTANCE, 0))));
+            new Omelette("nether_shroom", 6, List.of(fx(MobEffects.FIRE_RESISTANCE, 0))),
+            new Omelette("cheese", 6, List.of(fx(MobEffects.HEALTH_BOOST, 0), fx(MobEffects.ABSORPTION, 0))));
+
+    // Their ingredients aren't here, so no recipe: eating only. (The stand-in files in src/gametest/resources get them registered.)
+    private static final List<Omelette> OTHER_MODS = List.of(
+            new Omelette("moon_cheese", 6, List.of(fx(MobEffects.JUMP, 0))),
+            new Omelette("amethyst_crab", 7, List.of(fx(MobEffects.REGENERATION, 0))),
+            new Omelette("blessed_amethyst_crab", 7, List.of(fx(MobEffects.REGENERATION, 0))));
 
     private OmeletteChecks() {}
 
@@ -71,7 +79,7 @@ public final class OmeletteChecks {
     /** Every omelette: full -> nibbled (_2) -> partial (_3) -> nothing, right hunger and effects on every bite. */
     public static void eating(GameTestHelper h) {
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
-        for (Omelette o : OMELETTES) {
+        for (Omelette o : Stream.concat(OMELETTES.stream(), OTHER_MODS.stream()).toList()) {
             String full = o.name() + "_omelette";
             String[] stages = {full, full + "_2", full + "_3"};
             for (int i = 0; i < 3; i++) {
@@ -89,6 +97,13 @@ public final class OmeletteChecks {
                 }
             }
         }
+        // the recipes' load conditions: there is "cheese" here, but no Cataclysm
+        check(h, hasRecipe(h, "cheese_omelette"), "the cheese omelette recipe didn't load");
+        check(h, !hasRecipe(h, "amethyst_crab_omelette"), "the amethyst crab omelette recipe loaded without its ingredient");
         h.succeed();
+    }
+
+    private static boolean hasRecipe(GameTestHelper h, String name) {
+        return h.getLevel().getServer().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(MOD, name)).isPresent();
     }
 }

@@ -36,6 +36,12 @@ public class ModItems {
     public static final DeferredItem<Item> SWEET_OMELETTE = omelette("sweet", ModFoodProperties::sweet);
     public static final DeferredItem<Item> NETHER_SHROOM_OMELETTE = omelette("nether_shroom", ModFoodProperties::netherShroom);
 
+    // Made with other mods' food: null (not in the game) when that food isn't there, see OtherMods.
+    public static final DeferredItem<Item> CHEESE_OMELETTE = OtherMods.CHEESE ? omelette("cheese", ModFoodProperties::cheese) : null;
+    public static final DeferredItem<Item> MOON_CHEESE_OMELETTE = OtherMods.MOON_CHEESE ? omelette("moon_cheese", ModFoodProperties::moonCheese) : null;
+    public static final DeferredItem<Item> AMETHYST_CRAB_OMELETTE = OtherMods.AMETHYST_CRAB ? omelette("amethyst_crab", ModFoodProperties::amethystCrab) : null;
+    public static final DeferredItem<Item> BLESSED_AMETHYST_CRAB_OMELETTE = OtherMods.BLESSED_AMETHYST_CRAB ? blessedOmelette("blessed_amethyst_crab", ModFoodProperties::blessedAmethystCrab) : null;
+
     /** Registers the three stages of one omelette and returns the full (uneaten) one. */
     private static DeferredItem<Item> omelette(String name, Supplier<FoodProperties.Builder> food) {
         DeferredItem<Item> partial = ITEMS.registerItem(name + "_omelette_3",
@@ -44,6 +50,16 @@ public class ModItems {
                 properties -> new Item(properties.stacksTo(1).food(food.get().usingConvertsTo(partial.get()).build())));
         return ITEMS.registerItem(name + "_omelette",
                 properties -> new Item(properties.stacksTo(1).food(food.get().usingConvertsTo(nibbled.get()).build())));
+    }
+
+    /** Same three stages, with the shine and the blessing. */
+    private static DeferredItem<Item> blessedOmelette(String name, Supplier<FoodProperties.Builder> food) {
+        DeferredItem<Item> partial = ITEMS.registerItem(name + "_omelette_3",
+                properties -> new BlessedOmeletteItem(properties.stacksTo(1).food(food.get().build())));
+        DeferredItem<Item> nibbled = ITEMS.registerItem(name + "_omelette_2",
+                properties -> new BlessedOmeletteItem(properties.stacksTo(1).food(food.get().usingConvertsTo(partial.get()).build())));
+        return ITEMS.registerItem(name + "_omelette",
+                properties -> new BlessedOmeletteItem(properties.stacksTo(1).food(food.get().usingConvertsTo(nibbled.get()).build())));
     }
 
     public static void register(IEventBus eventBus) {
