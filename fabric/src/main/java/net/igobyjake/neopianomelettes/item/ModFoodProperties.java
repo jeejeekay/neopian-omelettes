@@ -24,6 +24,10 @@ public class ModFoodProperties {
     public static final FoodProperties SWEET_OMELETTE = food(5, 0.7F);
     public static final FoodProperties KELP_OMELETTE = food(6, 0.4F);
     public static final FoodProperties NETHER_SHROOM_OMELETTE = food(6, 0.4F);
+    public static final FoodProperties CHEESE_OMELETTE = food(6, 0.6F);
+    public static final FoodProperties MOON_CHEESE_OMELETTE = food(6, 0.6F);
+    public static final FoodProperties AMETHYST_CRAB_OMELETTE = food(7, 0.6F);
+    public static final FoodProperties BLESSED_AMETHYST_CRAB_OMELETTE = food(7, 0.8F);
 
     public static final Consumable ONE_MEAT_OMELETTE_EFFECT = Consumables.defaultFood()
             .onConsume(effect(new MobEffectInstance(MobEffects.REGENERATION, 4, 10)))
@@ -64,6 +68,20 @@ public class ModFoodProperties {
             .build();
     public static final Consumable NETHER_SHROOM_OMELETTE_EFFECT = Consumables.defaultFood()
             .onConsume(effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0)))
+            .build();
+    // Made with other mods' food. The blessed one's Blessing of Amethyst is in BlessedOmeletteItem.
+    public static final Consumable CHEESE_OMELETTE_EFFECT = Consumables.defaultFood()
+            .onConsume(effect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1200, 0)))
+            .onConsume(effect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 0)))
+            .build();
+    public static final Consumable MOON_CHEESE_OMELETTE_EFFECT = Consumables.defaultFood()
+            .onConsume(effect(new MobEffectInstance(MobEffects.JUMP, 600, 0)))
+            .build();
+    public static final Consumable AMETHYST_CRAB_OMELETTE_EFFECT = Consumables.defaultFood()
+            .onConsume(effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0)))
+            .build();
+    public static final Consumable BLESSED_AMETHYST_CRAB_OMELETTE_EFFECT = Consumables.defaultFood()
+            .onConsume(effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0)))
             .build();
 
     private static FoodProperties food(int nutrition, float saturation) {

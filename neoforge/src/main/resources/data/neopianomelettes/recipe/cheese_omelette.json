@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "neopianomelettes:cheese_omelette"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "neopianomelettes:plain_omelette",
+  "ingredients": [
+    "minecraft:egg",
+    "minecraft:egg",
+    "minecraft:egg",
+    "#neopianomelettes:cheeses"
+  ],
+  "result": {
+    "id": "neopianomelettes:cheese_omelette",
+    "count": 1
+  }
+}
