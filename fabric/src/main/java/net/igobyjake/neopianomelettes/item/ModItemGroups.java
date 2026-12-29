@@ -35,6 +35,11 @@ public class ModItemGroups {
                         output.accept(ModItems.KELP_OMELETTE);
                         output.accept(ModItems.SWEET_OMELETTE);
                         output.accept(ModItems.NETHER_SHROOM_OMELETTE);
+
+                        if (ModItems.CHEESE_OMELETTE != null) output.accept(ModItems.CHEESE_OMELETTE);
+                        if (ModItems.MOON_CHEESE_OMELETTE != null) output.accept(ModItems.MOON_CHEESE_OMELETTE);
+                        if (ModItems.AMETHYST_CRAB_OMELETTE != null) output.accept(ModItems.AMETHYST_CRAB_OMELETTE);
+                        if (ModItems.BLESSED_AMETHYST_CRAB_OMELETTE != null) output.accept(ModItems.BLESSED_AMETHYST_CRAB_OMELETTE);
                     }).build();
 
     public static void registerItemGroups() {

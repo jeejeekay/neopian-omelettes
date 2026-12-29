@@ -39,11 +39,24 @@ public class ModItems {
     public static final Item SWEET_OMELETTE = omelette("sweet", ModFoodProperties::sweet);
     public static final Item NETHER_SHROOM_OMELETTE = omelette("nether_shroom", ModFoodProperties::netherShroom);
 
+    // Made with other mods' food: null (not in the game) when that food isn't there, see OtherMods.
+    public static final Item CHEESE_OMELETTE = OtherMods.CHEESE ? omelette("cheese", ModFoodProperties::cheese) : null;
+    public static final Item MOON_CHEESE_OMELETTE = OtherMods.MOON_CHEESE ? omelette("moon_cheese", ModFoodProperties::moonCheese) : null;
+    public static final Item AMETHYST_CRAB_OMELETTE = OtherMods.AMETHYST_CRAB ? omelette("amethyst_crab", ModFoodProperties::amethystCrab) : null;
+    public static final Item BLESSED_AMETHYST_CRAB_OMELETTE = OtherMods.BLESSED_AMETHYST_CRAB ? blessedOmelette("blessed_amethyst_crab", ModFoodProperties::blessedAmethystCrab) : null;
+
     /** Registers the three stages of one omelette and returns the full (uneaten) one. */
     private static Item omelette(String name, Supplier<FoodProperties.Builder> food) {
         Item partial = registerItem(name + "_omelette_3", new Item(new Item.Properties().stacksTo(1).food(food.get().build())));
         Item nibbled = registerItem(name + "_omelette_2", new LeftoverFoodItem(new Item.Properties().stacksTo(1).food(food.get().build()), () -> partial));
         return registerItem(name + "_omelette", new LeftoverFoodItem(new Item.Properties().stacksTo(1).food(food.get().build()), () -> nibbled));
+    }
+
+    /** Same three stages, with the shine and the blessing. */
+    private static Item blessedOmelette(String name, Supplier<FoodProperties.Builder> food) {
+        Item partial = registerItem(name + "_omelette_3", new BlessedOmeletteItem(new Item.Properties().stacksTo(1).food(food.get().build()), null));
+        Item nibbled = registerItem(name + "_omelette_2", new BlessedOmeletteItem(new Item.Properties().stacksTo(1).food(food.get().build()), () -> partial));
+        return registerItem(name + "_omelette", new BlessedOmeletteItem(new Item.Properties().stacksTo(1).food(food.get().build()), () -> nibbled));
     }
 
     private static Item registerItem(String name, Item item) {

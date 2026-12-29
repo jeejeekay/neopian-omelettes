@@ -36,6 +36,11 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.KELP_OMELETTE.get());
                         output.accept(ModItems.SWEET_OMELETTE.get());
                         output.accept(ModItems.NETHER_SHROOM_OMELETTE.get());
+
+                        if (ModItems.CHEESE_OMELETTE != null) output.accept(ModItems.CHEESE_OMELETTE.get());
+                        if (ModItems.MOON_CHEESE_OMELETTE != null) output.accept(ModItems.MOON_CHEESE_OMELETTE.get());
+                        if (ModItems.AMETHYST_CRAB_OMELETTE != null) output.accept(ModItems.AMETHYST_CRAB_OMELETTE.get());
+                        if (ModItems.BLESSED_AMETHYST_CRAB_OMELETTE != null) output.accept(ModItems.BLESSED_AMETHYST_CRAB_OMELETTE.get());
                 }));
     }
 
