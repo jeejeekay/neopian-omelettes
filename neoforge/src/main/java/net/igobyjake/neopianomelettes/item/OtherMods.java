@@ -1,6 +1,5 @@
 package net.igobyjake.neopianomelettes.item;
 
-import java.nio.file.Files;
 import net.neoforged.fml.ModList;
 
 // Which omelettes made with another mod's food are added to the game. An omelette whose food isn't there is not
@@ -25,6 +24,6 @@ public final class OtherMods {
 
     private static boolean hasFile(String path) {
         return ModList.get().getModFiles().stream()
-                .anyMatch(info -> Files.exists(info.getFile().findResource(path.split("/"))));
+                .anyMatch(info -> info.getFile().getContents().containsFile(path));
     }
 }
