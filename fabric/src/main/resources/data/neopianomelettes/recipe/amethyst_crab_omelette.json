@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "values": [
+        "neopianomelettes:amethyst_crab_omelette",
+        "cataclysm:amethyst_crab_meat"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "neopianomelettes:plain_omelette",
+  "ingredients": [
+    "#minecraft:eggs",
+    "#minecraft:eggs",
+    "#minecraft:eggs",
+    "cataclysm:amethyst_crab_meat"
+  ],
+  "result": {
+    "count": 1,
+    "id": "neopianomelettes:amethyst_crab_omelette"
+  }
+}
