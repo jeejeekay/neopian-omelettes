@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "neopianomelettes:amethyst_crab_omelette"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "cataclysm:amethyst_crab_meat"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "neopianomelettes:plain_omelette",
+  "ingredients": [
+    "minecraft:egg",
+    "minecraft:egg",
+    "minecraft:egg",
+    "cataclysm:amethyst_crab_meat"
+  ],
+  "result": {
+    "id": "neopianomelettes:amethyst_crab_omelette",
+    "count": 1
+  }
+}
