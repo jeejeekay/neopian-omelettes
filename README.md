@@ -1,6 +1,6 @@
 # Neopian Omelettes
 
-A Minecraft mod that adds 17 powerful omelettes, each eaten in three bites. By IGoByJake.
+A Minecraft mod that adds 17 powerful omelettes, each eaten in three bites, and four more made with other mods' food. By IGoByJake.
 Modrinth: https://modrinth.com/mod/neopian-omelettes
 
 ## Layout
@@ -34,7 +34,7 @@ Each loader is its own separate Gradle project — open each folder on its own i
 
 1.19.2-1.20.1 use Forge (NeoForge started at 1.20.2); every other version uses NeoForge. The NeoForge/Forge jar
 runs on its own Minecraft version (1.19.2's Forge jar also on 1.19-1.19.1, 1.20.1's on 1.20); the Fabric jar covers the range shown.
-Jar names say the loader and Minecraft versions, e.g. `neopianomelettes-fabric-mc1.20-1.20.1-1.3.0.jar`.
+Jar names say the loader and Minecraft versions, e.g. `neopianomelettes-fabric-mc1.20-1.20.1-1.4.0.jar`.
 
 Build settings (Gradle, Loom, ModDevGradle, loader versions) are the same as Rose Gold Equipment's branch for that
 version, which builds and passes its tests on GitHub Actions. Every branch builds and runs the eating GameTest on GitHub.
@@ -49,6 +49,10 @@ Food values/effects: `item/ModFoodProperties.java`, the same file on both loader
 
 To add a new omelette: one `omelette(...)` line in `ModItems` (both loaders), its food in `ModFoodProperties` (both),
 3 textures, 3 lang lines and a recipe - on every branch.
+
+**Made with other mods' food** (`item/OtherMods.java`): cheese (any mod with a common cheese tag), moon cheese (Ad Astra),
+amethyst crab and blessed amethyst crab (L_Ender's Cataclysm). They are only registered when that food is installed, so their
+fields in `ModItems` can be null. Their recipes have load conditions. A cheese tag added by a datapack alone isn't seen.
 
 ## Building the jars
 
@@ -65,6 +69,7 @@ Every push is built and tested automatically: GitHub → **Actions** tab. See `d
 
 ## Docs
 - `docs/TESTING.md` — what the automated tests check, and the 2-minute visual check
+- `docs/CHANGES-1.4.0.md` — the cheese and amethyst crab omelettes
 - `docs/CHANGES-1.3.0.md` — what changed from 1.2.5 (Fabric) / 1.2.1 (NeoForge)
 - `docs/ports/` — one checklist per loader per version, with what changed
 - `docs/port-checklist.md` — blank template for the next Minecraft version
