@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:item_tags_populated",
+      "values": [
+        "neopianomelettes:cheeses"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "group": "neopianomelettes:plain_omelette",
+  "ingredients": [
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "tag": "neopianomelettes:cheeses"
+    }
+  ],
+  "result": {
+    "item": "neopianomelettes:cheese_omelette",
+    "count": 1
+  }
+}

@@ -37,6 +37,12 @@ public class ModItems {
     public static final RegistryObject<Item> SWEET_OMELETTE = omelette("sweet", ModFoodProperties::sweet);
     public static final RegistryObject<Item> NETHER_SHROOM_OMELETTE = omelette("nether_shroom", ModFoodProperties::netherShroom);
 
+    // Made with other mods' food: null (not in the game) when that food isn't there, see OtherMods.
+    public static final RegistryObject<Item> CHEESE_OMELETTE = OtherMods.CHEESE ? omelette("cheese", ModFoodProperties::cheese) : null;
+    public static final RegistryObject<Item> MOON_CHEESE_OMELETTE = OtherMods.MOON_CHEESE ? omelette("moon_cheese", ModFoodProperties::moonCheese) : null;
+    public static final RegistryObject<Item> AMETHYST_CRAB_OMELETTE = OtherMods.AMETHYST_CRAB ? omelette("amethyst_crab", ModFoodProperties::amethystCrab) : null;
+    public static final RegistryObject<Item> BLESSED_AMETHYST_CRAB_OMELETTE = OtherMods.BLESSED_AMETHYST_CRAB ? blessedOmelette("blessed_amethyst_crab", ModFoodProperties::blessedAmethystCrab) : null;
+
     /** Registers the three stages of one omelette and returns the full (uneaten) one. */
     private static RegistryObject<Item> omelette(String name, Supplier<FoodProperties.Builder> food) {
         RegistryObject<Item> partial = ITEMS.register(name + "_omelette_3",
@@ -45,6 +51,16 @@ public class ModItems {
                 () -> new LeftoverFoodItem(new Item.Properties().stacksTo(1).food(food.get().build()), partial));
         return ITEMS.register(name + "_omelette",
                 () -> new LeftoverFoodItem(ModCreativeModeTabs.props().stacksTo(1).food(food.get().build()), nibbled));
+    }
+
+    /** Same three stages, with the shine and the blessing. */
+    private static RegistryObject<Item> blessedOmelette(String name, Supplier<FoodProperties.Builder> food) {
+        RegistryObject<Item> partial = ITEMS.register(name + "_omelette_3",
+                () -> new BlessedOmeletteItem(new Item.Properties().stacksTo(1).food(food.get().build()), null));
+        RegistryObject<Item> nibbled = ITEMS.register(name + "_omelette_2",
+                () -> new BlessedOmeletteItem(new Item.Properties().stacksTo(1).food(food.get().build()), partial));
+        return ITEMS.register(name + "_omelette",
+                () -> new BlessedOmeletteItem(ModCreativeModeTabs.props().stacksTo(1).food(food.get().build()), nibbled));
     }
 
     public static void register(IEventBus eventBus) {
