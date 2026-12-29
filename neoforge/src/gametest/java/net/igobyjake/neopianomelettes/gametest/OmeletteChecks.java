@@ -23,6 +23,7 @@ import net.minecraft.world.level.GameType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * The automated version of docs/TESTING.md.
@@ -59,7 +60,14 @@ public final class OmeletteChecks {
                     List.of(Items.GLOW_BERRIES, Items.GLOW_BERRIES, Items.GLOW_BERRIES)),
             new Omelette("kelp", 6, List.of(fx(MobEffects.WATER_BREATHING, 0)), List.of(Items.DRIED_KELP, Items.DRIED_KELP, Items.DRIED_KELP)),
             new Omelette("sweet", 5, List.of(fx(MobEffects.RESISTANCE, 0)), List.of(Items.SWEET_BERRIES, Items.SWEET_BERRIES, Items.SWEET_BERRIES)),
-            new Omelette("nether_shroom", 6, List.of(fx(MobEffects.FIRE_RESISTANCE, 0)), List.of(Items.CRIMSON_FUNGUS)));
+            new Omelette("nether_shroom", 6, List.of(fx(MobEffects.FIRE_RESISTANCE, 0)), List.of(Items.CRIMSON_FUNGUS)),
+            new Omelette("cheese", 6, List.of(fx(MobEffects.HEALTH_BOOST, 0), fx(MobEffects.ABSORPTION, 0)), List.of(Items.HONEYCOMB)));
+
+    // Their ingredients aren't here, so no recipe: eating only. (The stand-in files in src/gametest/resources get them registered.)
+    private static final List<Omelette> OTHER_MODS = List.of(
+            new Omelette("moon_cheese", 6, List.of(fx(MobEffects.JUMP_BOOST, 0)), List.of()),
+            new Omelette("amethyst_crab", 7, List.of(fx(MobEffects.REGENERATION, 0)), List.of()),
+            new Omelette("blessed_amethyst_crab", 7, List.of(fx(MobEffects.REGENERATION, 0)), List.of()));
 
     private OmeletteChecks() {}
 
@@ -81,7 +89,7 @@ public final class OmeletteChecks {
     /** Every omelette: full -> nibbled (_2) -> partial (_3) -> nothing, right hunger and effects on every bite. */
     public static void eating(GameTestHelper h) {
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
-        for (Omelette o : OMELETTES) {
+        for (Omelette o : Stream.concat(OMELETTES.stream(), OTHER_MODS.stream()).toList()) {
             String full = o.name() + "_omelette";
             String[] stages = {full, full + "_2", full + "_3"};
             for (int i = 0; i < 3; i++) {

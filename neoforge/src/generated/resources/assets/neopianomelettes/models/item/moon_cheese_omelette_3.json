@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "neopianomelettes:item/moon_cheese_omelette_3"
+  }
+}
