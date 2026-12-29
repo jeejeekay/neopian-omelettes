@@ -37,6 +37,12 @@ public class ModItems {
     public static final DeferredItem<Item> SWEET_OMELETTE = omelette("sweet", ModFoodProperties.SWEET_OMELETTE, ModFoodProperties.SWEET_OMELETTE_EFFECT);
     public static final DeferredItem<Item> NETHER_SHROOM_OMELETTE = omelette("nether_shroom", ModFoodProperties.NETHER_SHROOM_OMELETTE, ModFoodProperties.NETHER_SHROOM_OMELETTE_EFFECT);
 
+    // Made with other mods' food: null (not in the game) when that food isn't there, see OtherMods.
+    public static final DeferredItem<Item> CHEESE_OMELETTE = OtherMods.CHEESE ? omelette("cheese", ModFoodProperties.CHEESE_OMELETTE, ModFoodProperties.CHEESE_OMELETTE_EFFECT) : null;
+    public static final DeferredItem<Item> MOON_CHEESE_OMELETTE = OtherMods.MOON_CHEESE ? omelette("moon_cheese", ModFoodProperties.MOON_CHEESE_OMELETTE, ModFoodProperties.MOON_CHEESE_OMELETTE_EFFECT) : null;
+    public static final DeferredItem<Item> AMETHYST_CRAB_OMELETTE = OtherMods.AMETHYST_CRAB ? omelette("amethyst_crab", ModFoodProperties.AMETHYST_CRAB_OMELETTE, ModFoodProperties.AMETHYST_CRAB_OMELETTE_EFFECT) : null;
+    public static final DeferredItem<Item> BLESSED_AMETHYST_CRAB_OMELETTE = OtherMods.BLESSED_AMETHYST_CRAB ? blessedOmelette("blessed_amethyst_crab", ModFoodProperties.BLESSED_AMETHYST_CRAB_OMELETTE, ModFoodProperties.BLESSED_AMETHYST_CRAB_OMELETTE_EFFECT) : null;
+
     /** Registers the three stages of one omelette and returns the full (uneaten) one. */
     private static DeferredItem<Item> omelette(String name, FoodProperties food, Consumable effect) {
         DeferredItem<Item> partial = ITEMS.registerItem(name + "_omelette_3",
@@ -45,6 +51,16 @@ public class ModItems {
                 properties -> new Item(stage(properties, food, effect).usingConvertsTo(partial.get())));
         return ITEMS.registerItem(name + "_omelette",
                 properties -> new Item(stage(properties, food, effect).usingConvertsTo(nibbled.get())));
+    }
+
+    /** Same three stages, with the shine and the blessing. */
+    private static DeferredItem<Item> blessedOmelette(String name, FoodProperties food, Consumable effect) {
+        DeferredItem<Item> partial = ITEMS.registerItem(name + "_omelette_3",
+                properties -> new BlessedOmeletteItem(stage(properties, food, effect)));
+        DeferredItem<Item> nibbled = ITEMS.registerItem(name + "_omelette_2",
+                properties -> new BlessedOmeletteItem(stage(properties, food, effect).usingConvertsTo(partial.get())));
+        return ITEMS.registerItem(name + "_omelette",
+                properties -> new BlessedOmeletteItem(stage(properties, food, effect).usingConvertsTo(nibbled.get())));
     }
 
     // Same for every stage: doesn't stack, same food value, same effect. (null effect = just food, no potion effect)

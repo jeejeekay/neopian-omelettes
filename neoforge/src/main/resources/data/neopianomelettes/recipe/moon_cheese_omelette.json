@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "neopianomelettes:moon_cheese_omelette"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "ad_astra:cheese"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "neopianomelettes:plain_omelette",
+  "ingredients": [
+    "#minecraft:eggs",
+    "#minecraft:eggs",
+    "#minecraft:eggs",
+    "ad_astra:cheese"
+  ],
+  "result": {
+    "count": 1,
+    "id": "neopianomelettes:moon_cheese_omelette"
+  }
+}
