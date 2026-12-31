@@ -18,7 +18,8 @@ public class ModCreativeModeTabs {
     public static final RegistryObject<CreativeModeTab> NEOPIAN_OMELETTES_TAB = CREATIVE_MODE_TABS.register("neopian_omelettes_tab",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemgroup.neopianomelettes.neopian_omelettes_tab"))
-                    .withTabsBefore(CreativeModeTabs.COMBAT)
+                    // "after Combat" isn't enough: the rest is sorted by name, which put this tab before Spawn Eggs, on the first page
+                    .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
                     .icon(() -> new ItemStack(ModItems.MEAT_FEAST_OMELETTE.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.PLAIN_OMELETTE.get());
