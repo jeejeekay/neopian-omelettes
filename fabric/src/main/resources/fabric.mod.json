@@ -11,7 +11,7 @@
 		"homepage": "https://modrinth.com/mod/neopian-omelettes",
 		"sources": "https://github.com/jeejeekay/neopian-omelettes"
 	},
-	"license": "MIT",
+	"license": "MIT (code), All Rights Reserved (everything else)",
 	"icon": "assets/neopianomelettes/icon.png",
 	"environment": "*",
 	"entrypoints": {
